@@ -1,0 +1,37 @@
+# Change base_url to your Pages URL (https://<user>.github.io or a custom domain)
+base_url = "https://vxtandevarmani.github.io"
+title = "vxtandevarmani"
+description = "things i build, break & wonder about"
+author = "vxtandevarmani"            # shown as the author in the atom feed
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [{ name = "tags", feed = true }]
+
+[markdown]
+highlight_code = true
+highlight_theme = "css"             # colours live in static/style.css (the z-* classes)
+smart_punctuation = true            # curly quotes and real dashes, like a typeset letter
+external_links_target_blank = true
+external_links_no_referrer = true
+
+[extra]
+handle = "vxtandevarmani"
+tagline = "things i build, break & wonder about"
+github = "https://github.com/vxtandevarmani"
+
+# titles and notes for the ANSI plates (static/ans/<file>.ans), used by the home-page
+# frontispiece and the picture at the head of a letter (art = "<file>" in its envelope)
+
+# may switch to json
+
+plates = [
+  { file = "clockwork", title = "a clockwork movement", note = "a watch seen from the back: the barrel, a train of wheels and the escapement under polished bridges, with ruby jewels, blued screws and the balance." },
+  { file = "tourbillon", title = "a tourbillon", note = "the escapement and balance held in a rotating cage that turns once a minute, under a fixed bridge, with blued screws and a ruby at the centre." },
+  { file = "rosewindow", title = "the rose window", note = "twelve lancets, twenty-four roundels and a rosette, glazed and set in a wall of dressed stone." },
+  { file = "bouquet", title = "a bouquet", note = "five roses, a lily, a pair of buds and forget-me-nots, tied up in a blue ribbon." },
+  { file = "vase", title = "a vase of spring flowers", note = "irises, tulips and daffodils in a patinated bronze vase, with a wave cut round its belly." },
+]

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+<article class="letter">
+  <div class="frame">
+    {{ m::band(tab="❦") }}
+    <pre class="pillar pl" aria-hidden="true"></pre>
+    <div class="inner">
+      <header class="letter-head">
+        <div class="stamped">
+          <p class="dateline"><time datetime="{{ page.date }}">{{ m::longdate(date=page.date) }}</time></p>
+          {{ m::postmark(date=page.date) }}
+        </div>
+        <h1 class="title px big">{{ page.title }}</h1>
+        {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+        <p class="meta">{{ page.reading_time }} min read{% if page.taxonomies.tags %} · on {% for t in page.taxonomies.tags %}<a href="{{ get_taxonomy_url(kind='tags', name=t) }}">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+      </header>
+
+      {% if page.extra.art %}
+      <div class="headpiece">{{ m::plate(file=page.extra.art, max=2, no=false, note=false) }}</div>
+      {% endif %}
+
+      <p class="fleuron" aria-hidden="true"></p>
+
+      {% if page.toc and page.extra.toc %}
+      <nav class="toc-in">
+        <p class="label">in this letter:</p>
+        <ol>{% for h in page.toc %}<li><a href="{{ h.permalink }}">{{ h.title }}</a></li>{% endfor %}</ol>
+      </nav>
+      {% endif %}
+
+      <div class="body">{{ page.content | safe }}</div>
+
+      <footer class="closing">
+        {{ m::seal() }}
+        <div class="sign">
+          <p class="valediction px">Yours,</p>
+          <p class="signature px spencer">{{ config.extra.handle }}</p>
+        </div>
+      </footer>
+    </div>
+    <pre class="pillar pr" aria-hidden="true"></pre>
+    {#- sorted newest first: "higher" is the next one down the list, i.e. the older letter -#}
+    <nav class="band pager"><span class="cap" aria-hidden="true"></span><span class="run"></span>
+      {%- if page.higher %}<span class="tab">╡ <a class="earlier" href="{{ page.higher.permalink }}" title="{{ page.higher.title }}">‹ the letter before</a> ╞</span><span class="run"></span>{% endif -%}
+      <span class="tab">╡ <a href="{{ config.base_url }}/">all letters</a> ╞</span><span class="run"></span>
+      {%- if page.lower %}<span class="tab">╡ <a class="later" href="{{ page.lower.permalink }}" title="{{ page.lower.title }}">the letter after ›</a> ╞</span><span class="run"></span>{% endif -%}
+      <span class="cap" aria-hidden="true"></span></nav>
+  </div>
+</article>
+{% endblock content %}

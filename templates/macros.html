@@ -1,0 +1,100 @@
+{#- small pieces shared by the templates -#}
+
+{#- 2026 -> MMXXVI -#}
+{% macro roman(n) -%}
+{%- set n = n | int -%}
+{%- set th = ["", "M", "MM", "MMM"] -%}
+{%- set hu = ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"] -%}
+{%- set te = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"] -%}
+{%- set on = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"] -%}
+{{- th | nth(n=(n / 1000) | int) -}}{{- hu | nth(n=((n % 1000) / 100) | int) -}}{{- te | nth(n=((n % 100) / 10) | int) -}}{{- on | nth(n=n % 10) -}}
+{%- endmacro roman %}
+
+{#- 7 -> 07 -#}
+{% macro two(n) -%}{%- if n < 10 -%}0{%- endif -%}{{ n }}{%- endmacro two %}
+
+{#- 2026-10-20 -> the 20th of october, 2026 -#}
+{% macro longdate(date) -%}
+{%- set d = date | date(format="%-d") | int -%}
+the {{ d }}{% if d % 100 >= 11 and d % 100 <= 13 %}th{% elif d % 10 == 1 %}st{% elif d % 10 == 2 %}nd{% elif d % 10 == 3 %}rd{% else %}th{% endif %} of {{ date | date(format="%B") | lower }}, {{ date | date(format="%Y") }}
+{%- endmacro longdate %}
+
+{#- the lintel of a frame: a double rule between the two pillars, with an optional label set
+    into it. The caps are room for the pillars' sprays (and, on the bottom one, their ribbons),
+    which frame.js draws -#}
+{% macro band(tab="") -%}
+<div class="band" aria-hidden="true"><span class="cap"></span><span class="run"></span>
+{%- if tab %}<span class="tab">╡ {{ tab }} ╞</span><span class="run"></span>{% endif -%}
+<span class="cap"></span></div>
+{%- endmacro band %}
+
+{#- the letters as a table of contents: numbered on both sides, dotted to the date -#}
+{% macro toc(pages) -%}
+<ol class="toc">
+{%- set total = pages | length %}
+{%- for p in pages %}
+  {%- set n = total - loop.index + 1 %}
+  <li>
+    <span class="n">{{ self::two(n=n) }}</span>
+    <span class="row"><a class="title" href="{{ p.permalink }}">{{ p.title }}</a><span class="dots" aria-hidden="true"></span><time datetime="{{ p.date }}">{{ p.date | date(format="%d %b %Y") | lower }}</time></span>
+    <span class="n r" aria-hidden="true">{{ self::two(n=n) }}</span>
+    {%- if p.description %}
+    <p class="gist">{{ p.description }}</p>
+    {%- endif %}
+  </li>
+{%- else %}
+  <li><span class="empty">no letters yet.</span></li>
+{%- endfor %}
+</ol>
+{%- endmacro toc %}
+
+{#- a date stamp in a box, with cancellation waves -#}
+{% macro pad(text, w) -%}
+{%- set l = text | length -%}{%- set left = ((w - l) / 2) | int -%}
+{%- for i in range(end=left) %} {% endfor %}{{ text }}{% for i in range(end=w - l - left) %} {% endfor -%}
+{%- endmacro pad %}
+{% macro postmark(date) -%}
+{%- set name = config.extra.handle | upper -%}
+{%- set day = date | date(format="%d %b %Y") | upper -%}
+{%- set w = name | length -%}{%- if w < 11 %}{% set w = 11 %}{% endif -%}
+<pre class="postmark" aria-hidden="true">╭{% for i in range(end=w + 2) %}─{% endfor %}╮
+│ {{ self::pad(text=name, w=w) }} │ ≈≈≈≈≈
+│ {{ self::pad(text=day, w=w) }} │ ≈≈≈≈≈
+╰{% for i in range(end=w + 2) %}─{% endfor %}╯</pre>
+{%- endmacro postmark %}
+
+{#- the wax seal and the stamp are little ANSI pictures (static/ans/seal.ans, stamp.ans) -#}
+{% macro seal() -%}
+<pre class="ansi seal" data-src="{{ get_url(path='ans/seal.ans') }}" data-max="4" aria-hidden="true"></pre>
+{%- endmacro seal %}
+
+{% macro stamp() -%}
+<pre class="ansi stamp" data-src="{{ get_url(path='ans/stamp.ans') }}" data-max="2" aria-hidden="true"></pre>
+{%- endmacro stamp %}
+
+{#- a plate of ANSI art, static/ans/<file>.ans, with its caption from config.toml [extra].plates.
+    no: show "plate II" over the title; max: the largest cell in px (4 fills the column);
+    eng: offer the engraving too (static/eng/<file>-day.ans.gz and -night.ans.gz: ANSI as well,
+    640 columns, a pixel of the page to each half block), with a switch -#}
+{% macro plate(file, max="", no=true, note=true, link="", eng=false) -%}
+{%- set_global info = "" -%}{%- set_global num = 0 -%}
+{%- for p in config.extra.plates -%}{%- if p.file == file -%}{%- set_global info = p -%}{%- set_global num = loop.index -%}{%- endif -%}{%- endfor -%}
+<figure class="plate{% if eng %} has-eng{% endif %}" id="plate-{{ file }}">
+  {%- if eng %}
+  <p class="plate-view" hidden><button type="button" data-v="ansi" aria-pressed="true">ansi</button> <button type="button" data-v="eng" aria-pressed="false">engraving</button></p>
+  {%- endif %}
+  <pre class="ansi" data-src="{{ get_url(path='ans/' ~ file ~ '.ans') }}"{% if max %} data-max="{{ max }}"{% endif %}{% if info %} aria-label="{{ info.title }}"{% endif %}></pre>
+  {%- if eng %}
+  <div class="eng" hidden>
+    <pre class="ansi" data-src="{{ get_url(path='eng/' ~ file ~ '-day.ans.gz') }}" data-src-night="{{ get_url(path='eng/' ~ file ~ '-night.ans.gz') }}" data-max="1" data-lazy aria-label="{% if info %}{{ info.title }}, {% endif %}engraved"></pre>
+  </div>
+  {%- endif %}
+  {%- if info %}
+  <figcaption>
+    {%- if no %}<p class="plate-no">plate {{ self::roman(n=num) }}</p>{% endif %}
+    <p class="plate-title px">{% if link %}<a href="{{ link | safe }}">{{ info.title }}</a>{% else %}{{ info.title }}{% endif %}</p>
+    {%- if note %}<p class="plate-note">{{ info.note }}</p>{% endif %}
+  </figcaption>
+  {%- endif %}
+</figure>
+{%- endmacro plate %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}subjects — {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="page-head">
+  <h1 class="px big">Subjects</h1>
+  <p class="lede">an index of what these letters are about.</p>
+</header>
+<div class="frame">
+  {{ m::band(tab="subjects") }}
+  <pre class="pillar pl" aria-hidden="true"></pre>
+  <div class="inner">
+    <ul class="subjects">
+    {% for term in terms %}
+      <li><a href="{{ term.permalink }}">{{ term.name }}</a><span class="dots" aria-hidden="true"></span><span class="count">{{ term.pages | length }} {% if term.pages | length == 1 %}letter{% else %}letters{% endif %}</span></li>
+    {% else %}
+      <li class="dim">no subjects yet.</li>
+    {% endfor %}
+    </ul>
+  </div>
+  <pre class="pillar pr" aria-hidden="true"></pre>
+  {{ m::band() }}
+</div>
+{% endblock content %}

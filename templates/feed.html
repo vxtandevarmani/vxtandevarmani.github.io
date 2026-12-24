@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+{% set feed = get_url(path='atom.xml', trailing_slash=false) %}
+<header class="page-head">
+  <h1 class="px big">{{ page.title }}</h1>
+  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+</header>
+
+<div class="envelope">
+  <div class="edge" aria-hidden="true">{% for i in range(end=24) %}<span>╱╱╱</span> {% endfor %}</div>
+  <div class="letter-in">
+    <div>
+      <p class="to">To your feed reader,</p>
+      <code class="feed-url">{{ feed }}</code>
+      <button class="copy" type="button" data-copy="{{ feed }}">copy the address</button>
+    </div>
+    {{ m::stamp() }}
+  </div>
+  <div class="edge" aria-hidden="true">{% for i in range(end=24) %}<span>╱╱╱</span> {% endfor %}</div>
+</div>
+<p class="aside">paste it into NetNewsWire, Feedly, Miniflux, Thunderbird or any other reader and new letters arrive on their own. it's plain atom: <a href="{{ feed }}">see the raw xml</a>.</p>
+
+{% set tags = get_taxonomy(kind="tags") %}
+{% if tags.items %}
+<h2 class="px sub">By subject</h2>
+<ul class="subject-feeds">
+{% for t in tags.items %}
+  <li><a href="{{ t.permalink }}">{{ t.name }}</a> <span class="count">{{ t.pages | length }}</span>
+    <button class="copy small" type="button" data-copy="{{ t.permalink }}atom.xml">copy feed</button></li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% set blog = get_section(path="posts/_index.md") %}
+<h2 class="px sub">Lately</h2>
+{{ m::toc(pages=blog.pages | slice(end=5)) }}
+
+<script>
+  // copy an address; if the clipboard is off limits, select it so ctrl/⌘+C works
+  document.querySelectorAll("button.copy").forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy);
+        b.textContent = "copied";
+      } catch (e) {
+        const code = b.parentElement.querySelector("code");
+        if (code) { const r = document.createRange(); r.selectNodeContents(code); getSelection().removeAllRanges(); getSelection().addRange(r); }
+        b.textContent = "press ctrl/⌘+C";
+      }
+      setTimeout(() => (b.textContent = label), 1600);
+    });
+  });
+</script>
+{% endblock content %}

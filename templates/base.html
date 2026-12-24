@@ -1,0 +1,70 @@
+{% import "macros.html" as m %}<!doctype html>
+<html lang="{{ config.default_language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+<meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e2d5b6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b11" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="{{ get_url(path='fonts/unifont.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ get_url(path='fonts/roundhand-pixel.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ get_url(path='fonts/spencer-pixel.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+<link rel="icon" type="image/png" href="{{ get_url(path='favicon.png') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock bodyclass %}">
+{%- set here = current_path | default(value="") %}
+<div class="sheet">
+  <header class="masthead">
+    <button class="theme-toggle" type="button" hidden aria-label="switch between day and night paper"><span class="label">night</span></button>
+    {% block masthead %}<a class="name px spencer" href="{{ config.base_url }}/">{{ config.extra.handle }}</a>{% endblock masthead %}
+    <p class="motto">{{ config.extra.tagline }}</p>
+    <div class="dbl" aria-hidden="true"></div>
+    <nav class="menu">
+      <a href="{{ config.base_url }}/"{% if here == "/" or here is starting_with("/posts") %} aria-current="page"{% endif %}>letters</a>
+      <a href="{{ get_url(path='tags') }}"{% if here is starting_with("/tags") %} aria-current="page"{% endif %}>subjects</a>
+      <a href="{{ get_url(path='@/feed.md') }}"{% if here is starting_with("/feed") %} aria-current="page"{% endif %}>feed</a>
+      {%- if config.extra.github %}
+      <a href="{{ config.extra.github }}">github</a>
+      {%- endif %}
+    </nav>
+  </header>
+
+  <main>
+  {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="colophon">
+    <div class="fleuron" aria-hidden="true"></div>
+    <p>{{ config.extra.handle }} · {{ m::roman(n=now() | date(format="%Y")) }}</p>
+    <p>set in unifont and a pixel spencerian hand · posted with zola</p>
+  </footer>
+</div>
+<script src="{{ get_url(path='frame.js', cachebust=true) }}" defer></script>
+<script src="{{ get_url(path='ansi.js', cachebust=true) }}" defer></script>
+<script src="{{ get_url(path='crisp.js', cachebust=true) }}" defer></script>
+<script>
+  // day / night. the choice is remembered; until then the system setting decides.
+  (() => {
+    const b = document.querySelector(".theme-toggle");
+    if (!b) return;
+    const root = document.documentElement, q = matchMedia("(prefers-color-scheme: dark)");
+    const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : q.matches);
+    const show = () => { b.querySelector(".label").textContent = dark() ? "day" : "night"; b.setAttribute("aria-pressed", dark()); };
+    b.addEventListener("click", () => {
+      const t = dark() ? "light" : "dark";
+      root.dataset.theme = t;
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show();
+    });
+    q.addEventListener("change", show);
+    b.hidden = false;
+    show();
+  })();
+</script>
+</body>
+</html>

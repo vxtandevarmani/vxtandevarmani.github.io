@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block bodyclass %}home{% endblock bodyclass %}
+{% block masthead %}
+<pre class="hexhead" aria-hidden="true" data-rows="6" data-text="{{ config.extra.handle }}&#10;{{ config.extra.tagline }}&#10;{{ config.base_url }}&#10;"></pre>
+<h1 class="name px spencer">{{ config.extra.handle }}</h1>
+{% endblock masthead %}
+{% block content %}
+{% set root = get_section(path="_index.md") %}
+{% set blog = get_section(path="posts/_index.md") %}
+<section class="opening">
+  <p class="salutation px">{{ root.extra.salutation | default(value="Dear reader,") }}</p>
+  <div class="intro">{{ root.content | safe }}</div>
+</section>
+{% if root.extra.frontispiece %}
+<section class="frontispiece">
+  <div class="frontis-frame">
+    <span class="corner tl" aria-hidden="true">◆</span><span class="corner tr" aria-hidden="true">◆</span>
+    <span class="corner bl" aria-hidden="true">◆</span><span class="corner br" aria-hidden="true">◆</span>
+    <span class="crest" aria-hidden="true">❦</span>
+    {{ m::plate(file=root.extra.frontispiece, max=3, no=false, note=true) }}
+  </div>
+</section>
+{% endif %}
+<section class="index">
+  <div class="frame">
+    {{ m::band(tab="correspondence") }}
+    <pre class="pillar pl" aria-hidden="true"></pre>
+    <div class="inner">
+      <h2 class="visually-hidden">Correspondence</h2>
+      {{ m::toc(pages=blog.pages) }}
+    </div>
+    <pre class="pillar pr" aria-hidden="true"></pre>
+    <nav class="band"><span class="cap" aria-hidden="true"></span><span class="run"></span><span class="tab">╡ <a href="{{ get_url(path='@/feed.md') }}">the feed</a> ╞</span><span class="run"></span><span class="tab">╡ <a href="{{ get_url(path='tags') }}">subjects</a> ╞</span><span class="run"></span><span class="cap" aria-hidden="true"></span></nav>
+  </div>
+</section>
+{% endblock content %}

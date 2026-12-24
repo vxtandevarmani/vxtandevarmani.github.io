@@ -1,0 +1,16 @@
+{#- ANSI art in a letter:
+  {{ ansi(src="ans/rosewindow.ans", caption="the rose window") }}   a .ans file from static/
+  {% ansi(cols=24) %}\e[1;33m*\e[0m ...{% end %}                   inline, escapes written as \e[ or ^[[
+  optional: cols (width in characters; a .ans file's SAUCE record knows its own),
+            max (largest cell in px: 4 fills the column with 160 columns), caption,
+            night (another file for night, like the engravings':
+              {{ ansi(src="eng/vase-day.ans.gz", night="eng/vase-night.ans.gz", max=1) }})
+-#}
+<figure class="plate">
+{%- if src %}
+<pre class="ansi" data-src="{{ get_url(path=src) }}"{% if night %} data-src-night="{{ get_url(path=night) }}"{% endif %}{% if cols %} data-cols="{{ cols }}"{% endif %}{% if max %} data-max="{{ max }}"{% endif %}{% if caption %} aria-label="{{ caption }}"{% endif %}></pre>
+{%- else %}
+<pre class="ansi"{% if cols %} data-cols="{{ cols }}"{% endif %}{% if max %} data-max="{{ max }}"{% endif %}{% if caption %} aria-label="{{ caption }}"{% endif %}>{{ body }}</pre>
+{%- endif %}
+{%- if caption %}<figcaption><p class="plate-note">{{ caption }}</p></figcaption>{% endif %}
+</figure>

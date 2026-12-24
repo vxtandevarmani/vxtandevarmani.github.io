@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="page-head">
+  <h1 class="px big">{{ section.title | default(value="letters") }}</h1>
+  {% if section.description %}<p class="lede">{{ section.description }}</p>{% endif %}
+</header>
+<div class="frame">
+  {{ m::band(tab="correspondence") }}
+  <pre class="pillar pl" aria-hidden="true"></pre>
+  <div class="inner">{{ m::toc(pages=section.pages) }}</div>
+  <pre class="pillar pr" aria-hidden="true"></pre>
+  {{ m::band() }}
+</div>
+{% endblock content %}

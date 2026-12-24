@@ -1,0 +1,460 @@
+/* ── letters, set in ANSI ──────────────────────────────────────────────
+   everything sits on a grid of 8 x 16 pixel character cells: the text is GNU Unifont at
+   16px (one pixel to a font pixel), rules and frames are box-drawing characters, and the
+   pictures are 16-colour ANSI. the name and titles are the pixel Spencerian hands.
+   day: cream laid paper and brown-black ink. night: indigo-dyed vellum, silver and gold ink. */
+
+@font-face { font-family: "Unifont"; src: url("fonts/unifont.woff2") format("woff2"); font-display: block; }
+/* pixel hands, sharp at whole multiples of their grid (Roundhand: 40px, 80px; Spencer: 80px, 160px) */
+@font-face { font-family: "Roundhand Pixel"; src: url("fonts/roundhand-pixel.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Spencer Pixel"; src: url("fonts/spencer-pixel.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --mono: "Unifont", "Fixedsys", ui-monospace, monospace;
+  --hand: "Roundhand Pixel", "Unifont", cursive;
+  --spencer: "Spencer Pixel", "Roundhand Pixel", "Unifont", cursive;
+
+  /* day: cream paper */
+  color-scheme: light;
+  --desk: #e2d5b6;      --desk-tex: url("tex/desk-day.png");
+  --paper: #f6eedb;     --paper-tex: url("tex/paper.png");
+  --ink: #2b2118;       /* text */
+  --ink-2: #5d4e3d;     /* quieter text */
+  --ink-3: #8a7a62;     /* labels, leaders */
+  --rule: #cdbd9a;      /* hairlines */
+  --rubric: #9b2c1f;    /* red: headings, numbers, links */
+  --gold: #946b10;      /* the frames */
+  --blue: #2c4566;      /* postmarks */
+  --green: #566827;
+  --teal: #2f6b62;
+  --plum: #7a2e5c;
+  --hex: #d9cdac;       /* the hexdump under the name */
+  --hl: #ebdfc2;        /* inline code */
+  --shade: rgba(70, 48, 16, .32);
+  --mark: rgba(155, 44, 31, .2);
+}
+/* night: indigo vellum, by the system setting unless the reader picked day */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #0a0b11;    --desk-tex: url("tex/desk-night.png");
+    --paper: #161d38;   --paper-tex: url("tex/vellum.png");
+    --ink: #d4d8e4;     --ink-2: #a3aac3;  --ink-3: #6c7392;  --rule: #2b3458;
+    --rubric: #e2694f;  --gold: #e2b84e;   --blue: #8fb3e8;   --green: #9fbf5a;
+    --teal: #6fc2b0;    --plum: #d58fd0;   --hex: #242d4d;    --hl: #222b52;
+    --shade: rgba(0, 0, 0, .6);
+    --mark: rgba(226, 184, 78, .28);
+  }
+}
+/* night: picked by the reader (same values) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #0a0b11;    --desk-tex: url("tex/desk-night.png");
+  --paper: #161d38;   --paper-tex: url("tex/vellum.png");
+  --ink: #d4d8e4;     --ink-2: #a3aac3;  --ink-3: #6c7392;  --rule: #2b3458;
+  --rubric: #e2694f;  --gold: #e2b84e;   --blue: #8fb3e8;   --green: #9fbf5a;
+  --teal: #6fc2b0;    --plum: #d58fd0;   --hex: #242d4d;    --hl: #222b52;
+  --shade: rgba(0, 0, 0, .6);
+  --mark: rgba(226, 184, 78, .28);
+}
+
+/* ── the grid ──────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { background: var(--desk) var(--desk-tex) 0 0 / 128px; image-rendering: pixelated; }
+body {
+  margin: 0; color: var(--ink);
+  font: 400 16px/16px var(--mono);
+  font-kerning: none; font-variant-ligatures: none; font-synthesis: none; letter-spacing: 0; word-spacing: 0;
+  -webkit-font-smoothing: none; font-smooth: never; text-rendering: optimizeSpeed;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+::selection { background: var(--mark); }
+a { color: var(--rubric); text-decoration: underline 1px; text-underline-offset: 2px; text-decoration-skip-ink: none; }
+a:hover { color: var(--paper); background: var(--rubric); text-decoration: none; }
+:focus-visible { outline: 1px dotted var(--rubric); outline-offset: 0; }
+b, strong { font-weight: 400; color: var(--rubric); }     /* a pixel font has no bold: emphasis is colour */
+sup, sub, small, kbd, samp, tt, h5, h6 { font: inherit; vertical-align: baseline; }   /* one size: the font's own */
+i, em { font-style: normal; color: var(--ink-2); }
+em::before, em::after { content: "_"; color: var(--ink-3); }
+
+/* the sheet: centred on a whole pixel so every glyph stays sharp */
+.sheet {
+  position: relative; width: 896px; max-width: 100%;
+  margin: 48px 0 64px max(0px, round(down, calc((100% - 896px) / 2), 1px));
+  padding: 32px 128px 32px;
+  background: var(--paper) var(--paper-tex) 0 0 / 256px;
+}
+@supports not (width: round(down, 1px, 1px)) { .sheet { margin-left: auto; margin-right: auto; } }
+.sheet::after {                                 /* a dithered shadow, down and to the right */
+  content: ""; position: absolute; z-index: -1; left: 8px; top: 8px; right: -8px; bottom: -8px;
+  background: repeating-conic-gradient(var(--shade) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+}
+
+/* labels: no small caps in a pixel font, so they're just quieter */
+.dim { color: var(--ink-3); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── pixel lettering (Spencerian) ───────────────────────────────── */
+.px {
+  font-family: var(--hand); font-weight: 400; font-style: normal; font-size: 40px; line-height: 48px;
+  letter-spacing: 0; word-spacing: 0; font-kerning: none; font-synthesis: none; text-transform: none; color: var(--ink);
+}
+.px.big { font-size: 80px; line-height: 96px; }
+.px.spencer { font-family: var(--spencer); }
+/* Spencer Pixel's line box is cut down to its letters (pixelfont.py --ascent 58 --descent 6:
+   0.725em above the baseline, 0.075em below) and the line is no taller, so selecting the name
+   highlights the name and nothing round it. Each use gives the height its line used to have
+   (--L) and the margins make up the difference: the letters sit exactly where they did */
+.px.spencer {
+  line-height: 0.8em;
+  margin-top: calc(var(--L, 96px) / 2 - 0.5125em);
+  margin-bottom: calc(var(--L, 96px) / 2 - 0.2875em);
+}
+
+/* ── masthead ──────────────────────────────────────────────────── */
+.masthead { position: relative; text-align: center; margin: 0 0 32px; }
+.theme-toggle {
+  position: absolute; top: -16px; right: -112px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--ink-3);
+}
+.theme-toggle::before { content: "[ "; } .theme-toggle::after { content: " ]"; }
+.theme-toggle:hover { color: var(--paper); background: var(--ink-3); }
+.name { position: relative; display: inline-block; font-size: 80px; --L: 96px; color: var(--ink); text-decoration: none; }
+.name:hover { color: var(--rubric); background: none; }
+.home .name { font-size: 160px; --L: 160px; }
+.hexhead {                                         /* the bytes of the name, laid out by frame.js */
+  position: absolute; left: -64px; right: -64px; top: 16px; margin: 0; overflow: hidden;
+  font: 16px/16px var(--mono); white-space: pre; text-align: center; color: var(--hex); pointer-events: none; user-select: none;
+}
+.hexhead + .name {                                 /* paper round the letters, so they read over the bytes */
+  text-shadow: 2px 0 var(--paper), -2px 0 var(--paper), 0 2px var(--paper), 0 -2px var(--paper),
+               2px 2px var(--paper), -2px -2px var(--paper), 2px -2px var(--paper), -2px 2px var(--paper);
+}
+.motto { margin: 0; color: var(--ink-2); }
+.dbl {                                             /* ═══ a double rule, as Unifont draws it */
+  height: 16px; margin: 16px 0;
+  background: linear-gradient(var(--gold), var(--gold)) 0 6px / 100% 1px no-repeat,
+              linear-gradient(var(--gold), var(--gold)) 0 8px / 100% 1px no-repeat;
+}
+.menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+.menu a { color: var(--ink); text-decoration: none; }
+.menu a::before { content: "[ "; color: var(--ink-3); } .menu a::after { content: " ]"; color: var(--ink-3); }
+.menu a:hover, .menu a[aria-current] { color: var(--paper); background: var(--gold); }
+.menu a:hover::before, .menu a:hover::after, .menu a[aria-current]::before, .menu a[aria-current]::after { color: var(--paper); }
+
+/* ── frames: two pillars of braided flowers, joined by a lintel ───────
+   frame.js draws the pillars on canvases as tall as the frame; the lintel's double rule runs
+   on behind them to their middles, so it seems to go into the spray on top and the ribbon below */
+.frame {
+  display: grid; grid-template-columns: 80px 16px minmax(0, 1fr) 16px 80px;
+  margin: 0 -96px; color: var(--ink);
+}
+.band { grid-column: 1 / -1; display: flex; align-items: flex-start; white-space: pre; color: var(--gold); }
+.band .cap { flex: none; width: 40px; }
+.band .run { position: relative; }
+.band .run::after { content: "◆"; position: absolute; left: 50%; top: 16px; margin-left: -4px; color: var(--gold); }
+.band .run { flex: 1 1 0; min-width: 16px; height: 48px; background:
+  linear-gradient(var(--gold), var(--gold)) 0 22px / 100% 1px no-repeat,
+  linear-gradient(var(--gold), var(--gold)) 0 24px / 100% 1px no-repeat; }
+.band .tab { flex: none; margin-top: 16px; color: var(--gold); }
+.band .tab a { color: var(--ink); text-decoration: none; }
+.band .tab a:hover { color: var(--paper); background: var(--gold); }
+.band .tab .t { color: var(--ink); }
+.pillar {
+  position: relative; z-index: 1; margin: 0; padding: 0; border: 0; overflow: hidden; contain: size;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+.pillar canvas { display: block; image-rendering: pixelated; }
+.frame > .band:first-child { grid-row: 1; }
+.frame > .pl { grid-column: 1; grid-row: 1 / 4; }
+.frame > .inner { grid-column: 3; grid-row: 2; padding: 16px 0; min-width: 0; }
+.frame > .pr { grid-column: 5; grid-row: 1 / 4; }
+.frame > .band:last-child { grid-row: 3; }
+
+/* ── home ──────────────────────────────────────────────────────── */
+.opening { margin: 0 0 32px; }
+.salutation { margin: 0 0 16px; }
+.intro p { margin: 0 0 16px; }
+.intro p:last-child { margin: 0; }
+/* the home frontispiece: the plate set in an ornamented gold frame, like an engraving */
+.frontispiece { margin: 0 0 40px; display: flex; justify-content: center; }
+.frontis-frame { position: relative; max-width: 100%; padding: 24px 24px 16px; border: 1px solid var(--gold); }
+.frontis-frame::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--gold); pointer-events: none; }
+.frontis-frame .plate { margin: 0; position: relative; }
+.frontis-frame .plate figcaption { margin-top: 16px; }
+.frontis-frame .plate-title { color: var(--ink); }
+.frontis-frame .corner, .frontis-frame .crest { position: absolute; height: 16px; line-height: 16px; text-align: center; color: var(--gold); background: var(--paper); }
+.frontis-frame .corner { width: 16px; }
+.frontis-frame .corner.tl { top: -8px; left: -8px; } .frontis-frame .corner.tr { top: -8px; right: -8px; }
+.frontis-frame .corner.bl { bottom: -8px; left: -8px; } .frontis-frame .corner.br { bottom: -8px; right: -8px; }
+.frontis-frame .crest { width: 24px; top: -8px; left: 50%; margin-left: -12px; }
+
+/* the index of letters, numbered on both sides like a table of contents */
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; }
+.toc .n { color: var(--rubric); }
+.toc .n.r { text-align: right; }
+.toc .row { display: flex; min-width: 0; }
+.toc .title { flex: none; max-width: calc(100% - 20ch); color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toc .title:hover { color: var(--paper); background: var(--rubric); }
+.toc .dots { flex: 1; min-width: 16px; overflow: hidden; color: var(--ink-3); white-space: nowrap; }
+.toc .dots::before { content: " ......................................................................................................................................"; }
+.toc time { flex: none; margin-left: 8px; color: var(--ink-2); }
+.toc .gist { grid-column: 2; margin: 0 0 16px; color: var(--ink-2); }
+.toc .empty { grid-column: 2; color: var(--ink-3); }
+
+/* ── pages ─────────────────────────────────────────────────────── */
+.page-head { margin: 0 0 32px; }
+.page-head h1 { margin: 0; }
+.kicker { margin: 0; color: var(--ink-3); }
+.lede { margin: 16px 0 0; color: var(--ink-2); }
+.aside { color: var(--ink-2); }
+
+/* ── a letter ──────────────────────────────────────────────────── */
+.letter-head { position: relative; margin: 0 0 32px; }
+.stamped { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 16px; }
+.dateline { margin: 0; color: var(--ink-2); }
+.postmark {                                        /* a date stamp, with cancellation waves */
+  flex: none; margin: 0; padding: 0; border: 0; overflow: visible; white-space: pre; color: var(--blue); user-select: none;
+}
+.letter-head .title { margin: 0; text-wrap: balance; }
+.meta { margin: 16px 0 0; color: var(--ink-3); }
+.meta a { color: var(--rubric); }
+
+.toc-in { margin: 0 0 32px; padding: 0; }
+.toc-in .label { margin: 0; color: var(--ink-3); }
+.toc-in ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.toc-in li { counter-increment: s; }
+.toc-in li::before { content: counter(s, decimal-leading-zero) " "; color: var(--rubric); }
+.toc-in a { color: var(--ink); text-decoration: none; }
+.toc-in a:hover { color: var(--paper); background: var(--rubric); }
+
+/* the body of a letter */
+.body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 16px; }
+.body h2 {                                         /* ─── a heading ───────────────────◆ */
+  display: flex; gap: 8px; margin: 32px 0 16px; font: inherit; color: var(--rubric); text-wrap: balance;
+}
+.body h2::before { content: "───"; flex: none; }
+.body h2::after {
+  content: "◆"; flex: 1; min-width: 24px; text-align: right;
+  background: linear-gradient(currentColor, currentColor) 0 7px / calc(100% - 8px) 1px no-repeat;
+}
+.body h3 { margin: 32px 0 16px; font: inherit; color: var(--gold); }
+.body h3::before { content: "▸ "; }
+.body h4 { margin: 16px 0; font: inherit; color: var(--ink-2); }
+.body h4::before { content: "· "; color: var(--ink-3); }
+.body ul, .body ol { margin: 0 0 16px; padding: 0 0 0 24px; }
+.body ol { padding-left: 32px; }
+.body ul { list-style: none; }
+.body ul > li::before { content: "~"; display: inline-block; width: 24px; margin-left: -24px; color: var(--gold); }
+.body ol { list-style: none; counter-reset: o; }
+.body ol > li { counter-increment: o; }
+.body ol > li::before { content: counter(o, decimal-leading-zero) "."; display: inline-block; width: 32px; margin-left: -32px; color: var(--rubric); }
+.body li > ul, .body li > ol { margin: 0; }
+.body blockquote {                                 /* │ quoted, behind a rule where │ would be */
+  margin: 0 0 16px; padding: 0 0 0 16px; color: var(--ink-2);
+  background: linear-gradient(var(--ink-3), var(--ink-3)) 4px 0 / 1px 100% no-repeat;
+}
+.body blockquote p:last-child { margin-bottom: 0; }
+.body hr, .fleuron { border: 0; height: 16px; margin: 32px 0; text-align: center; color: var(--gold); overflow: hidden; white-space: pre; }
+.body hr::before, .fleuron::before { content: "─══───═══─────  ❦  ─────═══───══─"; }
+.body img { display: block; max-width: 100%; height: auto; margin: 0 auto 16px; }
+.body table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 16px; }
+.body th { text-align: left; font-weight: 400; color: var(--rubric); padding: 0 16px 0 0; border-bottom: 1px solid var(--ink-3); }
+.body td { padding: 0 16px 0 0; vertical-align: top; }
+.body tr + tr td { border-top: 1px solid var(--rule); }
+.footnote-reference { vertical-align: baseline; }
+.footnote-reference a { text-decoration: none; }
+.footnote-reference a::before { content: "["; } .footnote-reference a::after { content: "]"; }
+.footnote-definition { display: flex; gap: 8px; margin: 0; color: var(--ink-2); }
+.footnote-definition p { margin: 0; }
+.footnote-definition-label { color: var(--rubric); }
+.footnote-definition-label::before { content: "["; } .footnote-definition-label::after { content: "]"; }
+.body > hr + .footnote-definition, .body > .footnote-definition:first-of-type { margin-top: 32px; }
+
+/* code: typed in a box, its language in the corner */
+pre, code { font: inherit; }
+pre { margin: 0; white-space: pre; }
+:not(pre) > code { color: var(--ink); background: var(--hl); }
+pre.z-code, .body pre:not([class]), .note pre {
+  position: relative; margin: 0 0 16px; padding: 15px; overflow-x: auto; tab-size: 4;
+  color: var(--ink); background: none; border: 1px solid var(--ink-3);
+}
+pre code { display: block; }
+pre[data-lang]::before { content: attr(data-lang); position: absolute; top: -1px; right: 8px; color: var(--ink-3); }
+/* with frame.js: the box gets a lid, the language on the left and a copy button on the right */
+.code-box { position: relative; margin: 0 0 16px; }
+.code-box > pre { margin: 0; }
+.code-box > pre::before { content: none; }
+.code-box .lang { position: absolute; top: 0; left: 16px; color: var(--ink-3); pointer-events: none; }
+.copy-code { position: absolute; top: 0; right: 16px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink-3); cursor: pointer; }
+.copy-code::before { content: "[ "; } .copy-code::after { content: " ]"; }
+.copy-code:hover, .copy-code:focus-visible { color: var(--paper); background: var(--rubric); }
+.z-comment { color: var(--ink-3); }
+.z-string { color: var(--green); }
+.z-constant { color: var(--blue); }
+.z-keyword, .z-storage { color: var(--rubric); }
+.z-keyword.z-operator, .z-punctuation { color: var(--ink-2); }
+.z-entity.z-name.z-function, .z-support.z-function, .z-variable.z-function { color: var(--gold); }
+.z-entity.z-name.z-type, .z-entity.z-name.z-class, .z-support.z-type, .z-support.z-class { color: var(--teal); }
+
+/* notes: {% note(kind="info|warn|pwn") %}, a box with its label in the top edge */
+.note { position: relative; margin: 0 0 16px; padding: 15px; border: 1px solid var(--ink-3); }
+.note-label { position: absolute; top: -8px; left: 15px; margin: 0; line-height: 16px; color: var(--ink-3); background: var(--paper); }
+.note-label::before { content: "┤ "; } .note-label::after { content: " ├"; }
+.note-body > :last-child { margin-bottom: 0; }
+.note-warn { border-color: var(--gold); } .note-warn .note-label { color: var(--gold); }
+.note-pwn { border-color: var(--rubric); } .note-pwn .note-label { color: var(--rubric); }
+
+/* the close: seal, valediction, signature */
+.closing { display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin: 48px 0 0; }
+.closing .seal { flex: none; margin: 0; width: 80px; }
+.sign { text-align: left; }
+.valediction { margin: 0; }
+.signature { margin-left: 16px; font-size: 80px; --L: 96px; }
+
+/* ── subjects ──────────────────────────────────────────────────── */
+.subjects { list-style: none; margin: 0; padding: 0; }
+.subjects li { display: flex; }
+.subjects a { flex: none; color: var(--ink); text-decoration: none; }
+.subjects a:hover { color: var(--paper); background: var(--rubric); }
+.subjects .dots { flex: 1; overflow: hidden; white-space: nowrap; color: var(--ink-3); }
+.subjects .dots::before { content: " ......................................................................................................................................"; }
+.subjects .count { flex: none; margin-left: 8px; color: var(--ink-2); }
+
+/* ── feed: an envelope ─────────────────────────────────────────── */
+.envelope { margin: 0 0 32px; }
+.envelope .edge { height: 16px; overflow: hidden; white-space: pre; }
+.envelope .edge span:nth-child(odd) { color: var(--rubric); } .envelope .edge span:nth-child(even) { color: var(--blue); }
+.envelope .letter-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 16px; }
+.envelope .to { margin: 0 0 16px; color: var(--ink-2); }
+.envelope .feed-url { display: block; margin: 0 0 16px 24px; color: var(--ink); background: none; overflow-wrap: anywhere; }
+.envelope .stamp { margin: 0; align-self: start; }
+button.copy { padding: 0; border: 0; background: none; color: var(--rubric); font: inherit; cursor: pointer; }
+button.copy::before { content: "[ "; } button.copy::after { content: " ]"; }
+button.copy:hover { color: var(--paper); background: var(--rubric); }
+.sub { margin: 32px 0 16px; }
+.subject-feeds { list-style: none; margin: 0; padding: 0; }
+.subject-feeds li { display: flex; gap: 8px; }
+.subject-feeds a { color: var(--ink); }
+.subject-feeds .count { color: var(--ink-2); }
+
+/* ── ANSI art (static/ansi.js) ─────────────────────────────────────
+   16 palette slots: by day the colours of a hand-tinted print, by night brighter, for vellum.
+   the default background is the paper itself. */
+:root {
+  --a0:#251b13; --a1:#8c2a22; --a2:#4a582a; --a3:#9e7424; --a4:#2c3c6a; --a5:#703658; --a6:#2e705c; --a7:#b2a082;
+  --a8:#5a4b3a; --a9:#c44e58; --a10:#8ca056; --a11:#e8ba52; --a12:#6c8cc8; --a13:#b48cb4; --a14:#8ec6a6; --a15:#fbf4e2;
+}
+:root[data-theme="dark"] {
+  --a0:#0b0e1c; --a1:#ac3c2e; --a2:#586b36; --a3:#b0862c; --a4:#3d548f; --a5:#84466c; --a6:#38826a; --a7:#9c99a4;
+  --a8:#4b4a5e; --a9:#d25c66; --a10:#93a65a; --a11:#ecbc56; --a12:#7f9fdd; --a13:#bc8eba; --a14:#8cc8aa; --a15:#ece6d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --a0:#0b0e1c; --a1:#ac3c2e; --a2:#586b36; --a3:#b0862c; --a4:#3d548f; --a5:#84466c; --a6:#38826a; --a7:#9c99a4;
+    --a8:#4b4a5e; --a9:#d25c66; --a10:#93a65a; --a11:#ecbc56; --a12:#7f9fdd; --a13:#bc8eba; --a14:#8cc8aa; --a15:#ece6d6;
+  }
+}
+.f0{--f:var(--a0)} .f1{--f:var(--a1)} .f2{--f:var(--a2)} .f3{--f:var(--a3)} .f4{--f:var(--a4)} .f5{--f:var(--a5)} .f6{--f:var(--a6)} .f7{--f:var(--a7)}
+.f8{--f:var(--a8)} .f9{--f:var(--a9)} .f10{--f:var(--a10)} .f11{--f:var(--a11)} .f12{--f:var(--a12)} .f13{--f:var(--a13)} .f14{--f:var(--a14)} .f15{--f:var(--a15)}
+.b0{--b:var(--a0)} .b1{--b:var(--a1)} .b2{--b:var(--a2)} .b3{--b:var(--a3)} .b4{--b:var(--a4)} .b5{--b:var(--a5)} .b6{--b:var(--a6)} .b7{--b:var(--a7)}
+.b8{--b:var(--a8)} .b9{--b:var(--a9)} .b10{--b:var(--a10)} .b11{--b:var(--a11)} .b12{--b:var(--a12)} .b13{--b:var(--a13)} .b14{--b:var(--a14)} .b15{--b:var(--a15)}
+pre.ansi {
+  --cw: 4px; --f: var(--a7); --b: transparent;
+  position: relative; margin: 0 auto; padding: 0; border: 0; background: none; width: max-content; max-width: 100%; overflow: hidden;
+  white-space: pre; text-align: left; line-height: 0;
+  font: calc(var(--cw) * 2) / calc(var(--cw) * 2) var(--mono); color: var(--a7);
+}
+/* pictures drawn on a canvas carry their characters in an invisible layer on top, cell over
+   cell, so the art can be selected (and copied, as blocks) like any other ANSI */
+pre.ansi .ansi-text {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0; white-space: pre; color: transparent;
+  font: 16px/16px var(--mono); letter-spacing: 0; transform-origin: 0 0;
+}
+pre.ansi .ansi-text::selection { color: transparent; background: var(--mark); }
+pre.ansi canvas { user-select: none; -webkit-user-select: none; }
+pre.ansi:not(.ready) { min-height: 16px; }
+pre.ansi .r { display: block; height: calc(var(--cw) * 2); white-space: pre; }
+pre.ansi .r > span {
+  display: inline-block; vertical-align: top; overflow: hidden; width: calc(var(--cw) * var(--n)); height: calc(var(--cw) * 2);
+  line-height: calc(var(--cw) * 2); color: var(--f); background: var(--b);
+}
+pre.ansi .r > .kf, pre.ansi .r > .ku, pre.ansi .r > .kl, pre.ansi .r > .kL, pre.ansi .r > .kR,
+pre.ansi .r > .s1, pre.ansi .r > .s2, pre.ansi .r > .s3 { color: transparent; }      /* drawn by their backgrounds */
+pre.ansi .r > .kf { background: var(--f); }
+pre.ansi .r > .ku { background: linear-gradient(var(--f) 50%, var(--b) 50%); }
+pre.ansi .r > .kl { background: linear-gradient(var(--b) 50%, var(--f) 50%); }
+pre.ansi .r > .kL { background: linear-gradient(to right, var(--f) 50%, var(--b) 50%) 0 0 / var(--cw) 100%; }
+pre.ansi .r > .kR { background: linear-gradient(to right, var(--b) 50%, var(--f) 50%) 0 0 / var(--cw) 100%; }
+pre.ansi .r > .s1 { background: conic-gradient(var(--f) 0 25%, var(--b) 0) 0 0 / 2px 2px; }
+pre.ansi .r > .s2 { background: repeating-conic-gradient(var(--f) 0 25%, var(--b) 0 50%) 0 0 / 2px 2px; }
+pre.ansi .r > .s3 { background: conic-gradient(var(--b) 0 25%, var(--f) 0) 0 0 / 2px 2px; }
+pre.ansi.pixels canvas { display: block; image-rendering: pixelated; }
+
+/* plates: a picture with its number, title and a line about it */
+.plate { margin: 32px 0; }
+.plate figcaption { margin-top: 16px; text-align: center; }
+.plate-no { margin: 0; color: var(--ink-3); }
+.plate-title { margin: 0; }
+.plate-title a { color: inherit; text-decoration: none; }
+.plate-title a:hover { color: var(--rubric); background: none; }
+.plate figcaption p.plate-note { margin: 0 auto; max-width: 60ch; color: var(--ink-2); }
+.plate-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 32px 0 0; }
+.plate-index a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.plate-index a:hover { color: var(--paper); background: var(--rubric); }
+.plate-index .no { color: var(--rubric); }
+.plates .plate { margin: 48px 0 0; }
+/* the switch between a plate's ANSI and its engraving (frame.js) */
+.plate-view { display: flex; justify-content: center; gap: 0 16px; margin: 0 0 16px; }
+.plate-view[hidden] { display: none; }
+.plate-view button { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+.plate-view button::before { content: "[ "; color: var(--ink-3); }
+.plate-view button::after { content: " ]"; color: var(--ink-3); }
+.plate-view button:hover, .plate-view button[aria-pressed="true"] { color: var(--paper); background: var(--gold); }
+.plate-view button:hover::before, .plate-view button:hover::after,
+.plate-view button[aria-pressed="true"]::before, .plate-view button[aria-pressed="true"]::after { color: var(--paper); }
+.plate.show-eng > pre.ansi { display: none; }
+.plate-file { margin: 0; text-align: center; }
+.plate-file a { color: var(--ink-3); }
+.plates .plate-file + .plate::before { content: "─══───═══─────  ❦  ─────═══───══─"; display: block; margin: 0 0 48px; text-align: center; color: var(--gold); white-space: pre; }
+.headpiece .plate { margin: 0 0 32px; }
+.headpiece figcaption { margin-top: 8px; }
+
+/* ── 404 ───────────────────────────────────────────────────────── */
+.lost { text-align: center; }
+.lost pre.big404 { display: inline-block; margin: 0 0 32px; padding: 0; border: 0; color: var(--rubric); text-align: left; overflow: visible; }
+.lost .fault { margin: 0 0 16px; color: var(--ink-2); }
+
+/* ── colophon ──────────────────────────────────────────────────── */
+.colophon { margin: 48px 0 0; text-align: center; color: var(--ink-3); }
+.colophon p { margin: 0; }
+
+/* ── small screens: the sheet fills the window, the pillars slim down ─ */
+@media (max-width: 911px) {
+  .sheet { width: auto; margin: 0; padding: 32px 16px; min-height: 100vh; }
+  .sheet::after { display: none; }
+  .theme-toggle { top: -24px; right: -8px; }
+  .home .name { font-size: 80px; --L: 96px; }
+  .hexhead { left: -16px; right: -16px; top: 0; }
+  .frame { margin: 0 -8px; grid-template-columns: 16px 8px minmax(0, 1fr) 8px 16px; }
+  .band .cap { width: 8px; }
+  .band .run::after { content: none; }
+  .px.big { font-size: 40px; line-height: 48px; }
+  .postmark { display: none; }
+  .closing { flex-direction: column-reverse; align-items: flex-end; gap: 0; }
+  .toc .title { max-width: none; white-space: normal; }
+  .toc .row { flex-wrap: wrap; }
+  .toc .dots { display: none; }
+  .toc time { flex-basis: 100%; }
+  .envelope .letter-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) { .name, .home .name, .signature { font-size: 40px; --L: 48px; } }
+
+@media print {
+  html, .sheet { background: #fff; }
+  .sheet::after, .theme-toggle, .menu, .pillar, .band { display: none; }
+  .frame { display: block; margin: 0; }
+}

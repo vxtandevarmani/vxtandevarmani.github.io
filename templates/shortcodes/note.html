@@ -1,0 +1,6 @@
+{#- {% note(kind="warn") %}text{% end %}   kinds: info (n.b.), warn (mind this), pwn -#}
+{%- set k = kind | default(value="info") -%}
+<aside class="note note-{{ k }}">
+  <p class="note-label">{% if k == "warn" %}mind this{% elif k == "pwn" %}pwned{% else %}n.b.{% endif %}</p>
+  <div class="note-body">{{ body | markdown | safe }}</div>
+</aside>

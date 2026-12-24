@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the house style — vxtandevarmani</title>
+<meta name="description" content="how a letter here is put together: headings, notes, code, quotes and the rest.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e2d5b6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b11" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="https://vxtandevarmani.github.io/fonts/unifont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://vxtandevarmani.github.io/fonts/roundhand-pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://vxtandevarmani.github.io/fonts/spencer-pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://vxtandevarmani.github.io/style.css?h=225f5976202818e00239">
+<link rel="alternate" type="application/atom+xml" title="vxtandevarmani" href="https://vxtandevarmani.github.io/atom.xml">
+<link rel="icon" type="image/png" href="https://vxtandevarmani.github.io/favicon.png">
+</head>
+<body class="">
+<div class="sheet">
+  <header class="masthead">
+    <button class="theme-toggle" type="button" hidden aria-label="switch between day and night paper"><span class="label">night</span></button>
+    <a class="name px spencer" href="https:&#x2F;&#x2F;vxtandevarmani.github.io/">vxtandevarmani</a>
+    <p class="motto">things i build, break &amp; wonder about</p>
+    <div class="dbl" aria-hidden="true"></div>
+    <nav class="menu">
+      <a href="https:&#x2F;&#x2F;vxtandevarmani.github.io/" aria-current="page">letters</a>
+      <a href="https://vxtandevarmani.github.io/tags">subjects</a>
+      <a href="https://vxtandevarmani.github.io/feed/">feed</a>
+      <a href="https:&#x2F;&#x2F;github.com&#x2F;vxtandevarmani">github</a>
+    </nav>
+  </header>
+
+  <main>
+  
+<article class="letter">
+  <div class="frame">
+    <div class="band" aria-hidden="true"><span class="cap"></span><span class="run"></span><span class="tab">╡ ❦ ╞</span><span class="run"></span><span class="cap"></span></div>
+    <pre class="pillar pl" aria-hidden="true"></pre>
+    <div class="inner">
+      <header class="letter-head">
+        <div class="stamped">
+          <p class="dateline"><time datetime="2026-10-20">the 20th of october, 2026</time></p>
+          <pre class="postmark" aria-hidden="true">╭────────────────╮
+│ VXTANDEVARMANI │ ≈≈≈≈≈
+│  20 OCT 2026   │ ≈≈≈≈≈
+╰────────────────╯</pre>
+        </div>
+        <h1 class="title px big">the house style</h1>
+        <p class="lede">how a letter here is put together: headings, notes, code, quotes and the rest.</p>
+        <p class="meta">3 min read · on <a href="https://vxtandevarmani.github.io/tags/meta/">meta</a></p>
+      </header>
+
+      
+      <div class="headpiece"><figure class="plate" id="plate-vase">
+  <pre class="ansi" data-src="https://vxtandevarmani.github.io/ans/vase.ans" data-max="2" aria-label="a vase of spring flowers"></pre>
+  <figcaption>
+    <p class="plate-title px">a vase of spring flowers</p>
+  </figcaption>
+</figure></div>
+      
+
+      
+      <nav class="toc-in">
+        <p class="label">in this letter:</p>
+        <ol><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#the-envelope">the envelope</a></li><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#headings-and-text">headings and text</a></li><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#notes">notes</a></li><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#code">code</a></li><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#pictures">pictures</a></li><li><a href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;house-style&#x2F;#tables-and-footnotes">tables and footnotes</a></li></ol>
+      </nav>
+      
+
+      <div class="body"><p>every letter is a markdown file in <code>content/posts/</code>. this one shows each piece the paper knows how to print, so it doubles as a cheat sheet: copy what you need.</p>
+<h2 id="the-envelope">the envelope</h2>
+<p>the top of each file says what the letter is and when it was sent:</p>
+<pre data-lang="toml" class="language-toml z-code"><code class="language-toml" data-lang="toml"><span class="z-source z-toml"><span class="z-invalid z-illegal z-toml">+++</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">title</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>my letter<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">date</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-constant z-other z-datetime z-toml">2026-10-20</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">description</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>one line, shown under the title and in the index<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">taxonomies</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">tags</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-punctuation z-definition z-array z-begin z-toml">[</span><span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>pwn<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span><span class="z-punctuation z-definition z-array z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">extra</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">toc</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-constant z-language z-toml">true</span>      <span class="z-comment z-line z-number-sign z-toml"><span class="z-punctuation z-definition z-comment z-toml">#</span> adds the &quot;in this letter&quot; list</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">art</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>vase<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>    <span class="z-comment z-line z-number-sign z-toml"><span class="z-punctuation z-definition z-comment z-toml">#</span> a plate at the head of the letter (see &quot;pictures&quot;)</span>
+</span><span class="z-source z-toml"><span class="z-invalid z-illegal z-toml">+++</span>
+</span></code></pre>
+<p>the date becomes the postmark and the dateline. tags become subjects, and every subject gets its own feed.</p>
+<h2 id="headings-and-text">headings and text</h2>
+<p><code>## a heading</code> becomes a red rule with the heading set into it, the way a zine marks its sections. <code>### a smaller one</code> gets a gold marker:</p>
+<h3 id="like-this">like this</h3>
+<p>everything is set in unifont, a pixel font with a glyph for nearly every character there is. it has no bold and no italic, so <strong>bold</strong> turns red and <em>italic</em> gets underscores, the way a plain-text email would do it. <a rel="noopener noreferrer" target="_blank" href="https://www.getzola.org">links</a> are red and underlined. quotes and dashes curl themselves (“like this” – and like this) because the site uses smart punctuation.</p>
+<blockquote>
+<p>a quotation hangs off a rule, the way one letter quotes another.</p>
+</blockquote>
+<p>lists:</p>
+<ul>
+<li>a tilde for each item</li>
+<li>short lines read best</li>
+</ul>
+<ol>
+<li>numbered lists get red numerals</li>
+<li>like a ledger</li>
+</ol>
+<h2 id="notes">notes</h2>
+<p>three kinds, written as shortcodes:</p>
+<pre class="z-code"><code><span class="z-text z-plain">{% note(kind=&quot;info&quot;) %}an aside{% end %}
+</span><span class="z-text z-plain">{% note(kind=&quot;warn&quot;) %}something that will bite{% end %}
+</span><span class="z-text z-plain">{% note(kind=&quot;pwn&quot;) %}the good part{% end %}
+</span></code></pre>
+<aside class="note note-info">
+  <p class="note-label">n.b.</p>
+  <div class="note-body"><p>an aside, for context the reader can skip.</p>
+</div>
+</aside>
+<aside class="note note-warn">
+  <p class="note-label">mind this</p>
+  <div class="note-body"><p>something that will bite you if you skip it.</p>
+</div>
+</aside>
+<aside class="note note-pwn">
+  <p class="note-label">pwned</p>
+  <div class="note-body"><p>the good part. <code>eip = 0x41414141</code></p>
+</div>
+</aside>
+<h2 id="code">code</h2>
+<p>fenced blocks are typed in a box, with the language in the corner:</p>
+<pre data-lang="c" class="language-c z-code"><code class="language-c" data-lang="c"><span class="z-source z-c"><span class="z-comment z-line z-double-slash z-c"><span class="z-punctuation z-definition z-comment z-c">//</span> classic
+</span></span><span class="z-source z-c"><span class="z-storage z-type z-c">char</span> buf<span class="z-meta z-brackets z-c"><span class="z-punctuation z-section z-brackets z-begin z-c">[</span><span class="z-constant z-numeric z-integer z-decimal z-c">64</span><span class="z-punctuation z-section z-brackets z-end z-c">]</span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span><span class="z-source z-c"><span class="z-meta z-function-call z-c"><span class="z-variable z-function z-c">gets</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-begin z-c">(</span></span></span><span class="z-meta z-function-call z-c"><span class="z-meta z-group z-c">buf</span><span class="z-meta z-group z-c"><span class="z-punctuation z-section z-group z-end z-c">)</span></span></span><span class="z-punctuation z-terminator z-c">;</span>
+</span></code></pre>
+<pre data-lang="python" class="language-python z-code"><code class="language-python" data-lang="python"><span class="z-source z-python"><span class="z-meta z-statement z-import z-python"><span class="z-keyword z-control z-import z-from z-python">from</span></span><span class="z-meta z-statement z-import z-python"><span class="z-meta z-import-source z-python"> <span class="z-meta z-import-path z-python"><span class="z-meta z-import-name z-python">pwn</span></span> <span class="z-meta z-statement z-import z-python"><span class="z-keyword z-control z-import z-python">import</span></span></span></span><span class="z-meta z-statement z-import z-python"></span><span class="z-meta z-statement z-import z-python"> <span class="z-constant z-language z-import-all z-python">*</span></span>
+</span><span class="z-source z-python">
+</span><span class="z-source z-python"><span class="z-meta z-qualified-name z-python"><span class="z-meta z-generic-name z-python">p</span></span> <span class="z-keyword z-operator z-assignment z-python">=</span> <span class="z-meta z-function-call z-python"><span class="z-meta z-qualified-name z-python"><span class="z-variable z-function z-python"><span class="z-meta z-generic-name z-python">remote</span></span></span></span><span class="z-meta z-function-call z-arguments z-python"><span class="z-punctuation z-section z-arguments z-begin z-python">(</span><span class="z-meta z-string z-python"><span class="z-string z-quoted z-double z-python"><span class="z-punctuation z-definition z-string z-begin z-python">&quot;</span></span></span><span class="z-meta z-string z-python"><span class="z-string z-quoted z-double z-python">10.10.14.7<span class="z-punctuation z-definition z-string z-end z-python">&quot;</span></span></span><span class="z-punctuation z-separator z-arguments z-python">,</span> <span class="z-constant z-numeric z-integer z-decimal z-python">1337</span><span class="z-punctuation z-section z-arguments z-end z-python">)</span></span>
+</span><span class="z-source z-python"><span class="z-meta z-function-call z-python"><span class="z-meta z-qualified-name z-python"><span class="z-meta z-generic-name z-python">p</span></span><span class="z-meta z-qualified-name z-python"><span class="z-punctuation z-accessor z-dot z-python">.</span></span><span class="z-meta z-qualified-name z-python"><span class="z-variable z-function z-python"><span class="z-meta z-generic-name z-python">sendline</span></span></span></span><span class="z-meta z-function-call z-arguments z-python"><span class="z-punctuation z-section z-arguments z-begin z-python">(</span><span class="z-storage z-type z-string z-python">b</span><span class="z-meta z-string z-python"><span class="z-string z-quoted z-double z-python"><span class="z-punctuation z-definition z-string z-begin z-python">&quot;</span></span></span><span class="z-meta z-string z-python"><span class="z-string z-quoted z-double z-python">A<span class="z-punctuation z-definition z-string z-end z-python">&quot;</span></span></span> <span class="z-keyword z-operator z-arithmetic z-python">*</span> <span class="z-constant z-numeric z-integer z-decimal z-python">72</span> <span class="z-keyword z-operator z-arithmetic z-python">+</span> <span class="z-meta z-function-call z-python"><span class="z-meta z-qualified-name z-python"><span class="z-variable z-function z-python"><span class="z-meta z-generic-name z-python">p64</span></span></span></span><span class="z-meta z-function-call z-arguments z-python"><span class="z-punctuation z-section z-arguments z-begin z-python">(</span><span class="z-constant z-numeric z-integer z-hexadecimal z-python"><span class="z-punctuation z-definition z-numeric z-base z-python">0x</span>deadbeef</span><span class="z-punctuation z-section z-arguments z-end z-python">)</span></span><span class="z-punctuation z-section z-arguments z-end z-python">)</span></span>
+</span><span class="z-source z-python"><span class="z-meta z-function-call z-python"><span class="z-meta z-qualified-name z-python"><span class="z-meta z-generic-name z-python">p</span></span><span class="z-meta z-qualified-name z-python"><span class="z-punctuation z-accessor z-dot z-python">.</span></span><span class="z-meta z-qualified-name z-python"><span class="z-variable z-function z-python"><span class="z-meta z-generic-name z-python">interactive</span></span></span></span><span class="z-meta z-function-call z-arguments z-python"><span class="z-punctuation z-section z-arguments z-begin z-python">(</span><span class="z-punctuation z-section z-arguments z-end z-python">)</span></span>
+</span></code></pre>
+<h2 id="pictures">pictures</h2>
+<p>the pictures are ANSI art, drawn by a program (<code>tools/plates.py</code>), each one engraved too. any of them can head a letter: name it under <code>[extra]</code> in the envelope, as <code>art = "clockwork"</code>. or set one in the middle of a letter, with a caption:</p>
+<pre class="z-code"><code><span class="z-text z-plain">{{ ansi(src=&quot;ans/rosewindow.ans&quot;, max=2, caption=&quot;the rose window&quot;) }}
+</span></code></pre>
+
+<figure class="plate">
+<pre class="ansi" data-src="https://vxtandevarmani.github.io/ans/rosewindow.ans" data-max="2" aria-label="the rose window, at half size"></pre><figcaption><p class="plate-note">the rose window, at half size</p></figcaption>
+</figure>
+<p><code>max</code> is the size of a character cell in pixels: 4 fills the page with a plate’s 160 columns, 2 is half that. ANSI can be written straight into the letter too, escapes and all, as <code>\e[</code> or <code>^[[</code>:</p>
+<pre class="z-code"><code><span class="z-text z-plain">{% ansi(cols=34) %}
+</span><span class="z-text z-plain">\e[1;31m ▄█▄ ▄█▄  \e[0;33mgreetings from
+</span><span class="z-text z-plain">\e[1;31m ▀█████▀  \e[0;36mthe bbs years
+</span><span class="z-text z-plain">\e[1;31m   ▀█▀\e[0m
+</span><span class="z-text z-plain">{% end %}
+</span></code></pre>
+
+<figure class="plate">
+<pre class="ansi" data-cols="34">\e[1;31m ▄█▄ ▄█▄  \e[0;33mgreetings from
+\e[1;31m ▀█████▀  \e[0;36mthe bbs years
+\e[1;31m   ▀█▀\e[0m</pre>
+</figure>
+<p>new plates are drawn by <code>tools/plates.py</code>; the <a rel="noopener noreferrer" target="_blank" href="https://github.com/vxtandevarmani/vxtandevarmani.github.io#plates">readme</a> says how.</p>
+<h2 id="tables-and-footnotes">tables and footnotes</h2>
+<table><thead><tr><th>piece</th><th>set in</th></tr></thead><tbody>
+<tr><td>the name</td><td>spencer pixel</td></tr>
+<tr><td>titles, the signature</td><td>roundhand pixel</td></tr>
+<tr><td>everything else</td><td>unifont</td></tr>
+<tr><td>the pictures</td><td>sixteen colours of ANSI</td></tr>
+</tbody></table>
+<p>footnotes collect at the foot of the letter.<sup class="footnote-reference"><a href="#1">1</a></sup></p>
+<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
+<p>like this one.</p>
+</div>
+<hr />
+<p>that’s the whole kit. three dashes on a line of their own print the ornament above.</p>
+</div>
+
+      <footer class="closing">
+        <pre class="ansi seal" data-src="https://vxtandevarmani.github.io/ans/seal.ans" data-max="4" aria-hidden="true"></pre>
+        <div class="sign">
+          <p class="valediction px">Yours,</p>
+          <p class="signature px spencer">vxtandevarmani</p>
+        </div>
+      </footer>
+    </div>
+    <pre class="pillar pr" aria-hidden="true"></pre><nav class="band pager"><span class="cap" aria-hidden="true"></span><span class="run"></span><span class="tab">╡ <a class="earlier" href="https:&#x2F;&#x2F;vxtandevarmani.github.io&#x2F;posts&#x2F;hello-world&#x2F;" title="whoami">‹ the letter before</a> ╞</span><span class="run"></span><span class="tab">╡ <a href="https:&#x2F;&#x2F;vxtandevarmani.github.io/">all letters</a> ╞</span><span class="run"></span><span class="cap" aria-hidden="true"></span></nav>
+  </div>
+</article>
+
+  </main>
+
+  <footer class="colophon">
+    <div class="fleuron" aria-hidden="true"></div>
+    <p>vxtandevarmani · MMXXVI</p>
+    <p>set in unifont and a pixel spencerian hand · posted with zola</p>
+  </footer>
+</div>
+<script src="https://vxtandevarmani.github.io/frame.js?h=93b0faa125538890738a" defer></script>
+<script src="https://vxtandevarmani.github.io/ansi.js?h=c103909d3c16b120228d" defer></script>
+<script src="https://vxtandevarmani.github.io/crisp.js?h=e295c387503cd88ccc2c" defer></script>
+<script>
+  // day / night. the choice is remembered; until then the system setting decides.
+  (() => {
+    const b = document.querySelector(".theme-toggle");
+    if (!b) return;
+    const root = document.documentElement, q = matchMedia("(prefers-color-scheme: dark)");
+    const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : q.matches);
+    const show = () => { b.querySelector(".label").textContent = dark() ? "day" : "night"; b.setAttribute("aria-pressed", dark()); };
+    b.addEventListener("click", () => {
+      const t = dark() ? "light" : "dark";
+      root.dataset.theme = t;
+      try { localStorage.setItem("theme", t); } catch (e) {}
+      show();
+    });
+    q.addEventListener("change", show);
+    b.hidden = false;
+    show();
+  })();
+</script>
+</body>
+</html>
