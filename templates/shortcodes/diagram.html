@@ -1,0 +1,9 @@
+{#- a diagram set in box drawing, in the paper's own inks (so it reads by day and by night):
+  {% diagram(caption="what it shows") %}<span class="k">red</span> plain <span class="d">quiet</span>{% end %}
+  inks: k rubric · g gold · q ink-2 · d ink-3 · c1..c4 the chart colours. 80 columns fill the page.
+  no blank lines inside (markdown would end the block there): an empty row is &#160;
+-#}
+<figure class="diagram">
+<pre class="diagram"{% if caption %} aria-label="{{ caption }}"{% endif %}>{{ body | safe }}</pre>
+{%- if caption %}<figcaption><p class="plate-note">{{ caption }}</p></figcaption>{% endif %}
+</figure>

@@ -458,3 +458,24 @@ pre.ansi.pixels canvas { display: block; image-rendering: pixelated; }
   .sheet::after, .theme-toggle, .menu, .pillar, .band { display: none; }
   .frame { display: block; margin: 0; }
 }
+
+/* ── diagrams ({% diagram %}): box drawing in unifont, coloured with the paper's inks ──────
+   the ANSI palette is tuned for pictures; diagrams are mostly text, so they use the text inks,
+   which already read on paper and on vellum. c1..c4 are for chart bars (checked for contrast
+   and colour-blind separation on both). */
+:root { --c1: #9b2c1f; --c2: #3466b0; --c3: #946b10; --c4: #00897a; }
+:root[data-theme="dark"] { --c1: #e2694f; --c2: #6a9cec; --c3: #c08f2a; --c4: #36ad95; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --c1: #e2694f; --c2: #6a9cec; --c3: #c08f2a; --c4: #36ad95; }
+}
+figure.diagram { margin: 32px 0; }
+pre.diagram {
+  margin: 0 auto; padding: 0; width: max-content; max-width: 100%; overflow-x: auto;
+  font: 16px/16px var(--mono); white-space: pre; color: var(--ink); background: none; border: 0;
+}
+pre.diagram .k { color: var(--rubric); } pre.diagram .g { color: var(--gold); }
+pre.diagram .q { color: var(--ink-2); }  pre.diagram .d { color: var(--ink-3); }
+pre.diagram .c1 { color: var(--c1); } pre.diagram .c2 { color: var(--c2); }
+pre.diagram .c3 { color: var(--c3); } pre.diagram .c4 { color: var(--c4); }
+figure.diagram figcaption { margin-top: 16px; text-align: center; }
+figure.diagram figcaption p.plate-note { margin: 0 auto; max-width: 60ch; color: var(--ink-2); }
